@@ -146,7 +146,7 @@ void failu_generavimas(const string& failo_pavadinimas, size_t studentu_skaicius
 
 void spartos_analize()
 {
-    std::vector<size_t> dydziai = {1000, 10000, 100000, 1000000, 10000000};
+    std::vector<size_t> dydziai = {100000, 1000000};
     std::random_device seed;
     std::mt19937 rng(seed());
     std::uniform_int_distribution<int> ndDist(7, 20);
