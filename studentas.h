@@ -10,11 +10,15 @@
 class studentas
 {
 public:
-    studentas() : egzaminas_(0) {}
+    studentas();
     explicit studentas(std::istream& is);
 
     studentas(const studentas& other);
     studentas& operator=(const studentas& other);
+
+    studentas(studentas&& other);
+    studentas& operator=(studentas&& other);
+
     ~studentas();
 
     std::string vardas() const { return vardas_; }
@@ -25,6 +29,7 @@ public:
     ) const;
 
     std::istream& skaityti_studenta(std::istream& is);
+    bool identiskas(const studentas& other) const;
     friend std::ostream& operator<<(std::ostream& os, const studentas& s);
 
 private:

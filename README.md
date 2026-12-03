@@ -22,9 +22,9 @@ Programos vykdymo pavyzdys:
 
 ![Programos pavyzdys](nuotraukos/prog_pvz.png)
 
-Programos pradzioje pasirinkus generuoti atsitiktinius failus arba dirbti su jau sukurtais, toliau galima rinktis is dvieju spartos testu: studentu dalijimo strategiju ir bendros programos spartos analizes (jei failu dar nera, jie bus sugeneruoti ir bus nurodyti ju kurimo laikai):
+Pirmame meniu pasirinkus "t", pateikiami trys pasirinkimai: studentu dalijimo strategiju analize, bendra programos spartos analize ir studento operaciju demonstravimas. Strategiju analizei jau turi egzistuoti failai `studentai_100000.txt` ir `studentai_1000000.txt`. Bendroji spartos analize siu dydziu trukstamus failus sugeneruoja ir parodo ju kurimo laika. Operaciju demonstravimas dirba su atmintyje sukurtais objektais ir failu neskaito. Pasirinkus "n", galima skaityti duomenis is pasirinkto failo arba juos ivesti rankiniu budu:
 
-![Programos pavyzdys2](nuotraukos/prog_pvz2.png)
+![Meniu pavyzdys](nuotraukos/prog_pvz2.png)
 
 Kitu atveju, neskaitant duomenu is failo, naudotojui leidziama pasirinkti viena is dvieju studentu duomenu konteineriu (Vector arba List) ir nurodyti studentu skaiciu sarase (jei zinomas; priesingu atveju naudotojas gali ivesti kiek nori daug studentu duomenu, iki ives raide "q"). Veliau galima pasirinkti arba sugeneruoti studentu pazymius, arba ivesti juos ranka:
 
@@ -40,7 +40,7 @@ Galiausiai naudotojui leidziama pasirinkti viena is triju galutinio balo skaicia
 
 ![Programos pavyzdys5](nuotraukos/prog_pvz5.png)
 
-Rezultatas: pateikiami studentu duomenys ir kiekvieno is ju, kaip objekto, adresas atmintyje:
+Rezultate pateikiami studentu duomenys. Objekto adresas rodomas rankinio duomenu ivedimo ir pazymiu generavimo atvejais, bet nerodomas skaitant duomenis is pasirinkto failo:
 
 ![Programos rezultato pavyzdys](nuotraukos/prog_rez_pvz.png)
 
@@ -75,13 +75,15 @@ build/Release/studentu_programa.exe
 
 ## Failu kurimas
 
-Programa atsitiktinai generuoja penkis tekstinius studentu sarasu failus is atitinkamai 1000, 10000, 100000, 1000000 ir 10000000 irasu. Kiekviena ju sudaro vardo, pavardes stulpeliai ir atsitiktinai parinktas kiekis namu darbu pazymiu stulpeliu (nuo 7 iki 20 imtinai). Namu darbu ir egzamino pazymiai generuojami atsitiktinai nuo 1 iki 10 imtinai.
+Jei kurio nors failo nera, programa ji sugeneruoja. Kiekviename irase yra vardas, pavarde, nuo 7 iki 20 namu darbu pazymiu ir egzamino pazymys; pazymiai generuojami nuo 1 iki 10. Strategiju analize tuos pacius failus naudoja tik tada, jei jie jau yra.
 
 Studentu saraso failo pavyzdys:
 
 ![Sugeneruoto studentu saraso failo pavyzdys](nuotraukos/stud_sar_pvz.png)
 
 ### Failu kurimo laikas:
+
+Zemiau pateikti penkiu skirtingu dydziu failu kurimo laikai:
 
 |Failas|Laikas (s)|
 |---|---|
@@ -225,37 +227,37 @@ Zemiau pateikiamos bendros programos trukmes ***vidurkiai***, naudojant tuos pac
 
 ### -O1:
 
-|exe failo dydis|Greitis, s (Vector)|Greitis, s (List)|
-|---|---|---|
-|1000 irasu (10 ND)|0.105823|0.123510|
-|10000 irasu (7 ND)|0.685453|0.715875|
-|100000 irasu (10 ND)|9.101261|9.497077|
-|1000000 irasu (19 ND)|133.412286|132.333844|
-|10000000 irasu (17 ND)|1113.429239|1102.799795|
+|Vykdomasis failas (dydis)|Duomenu failas|Greitis, s (Vector)|Greitis, s (List)|
+|-------------------------|---------------|-------------------|-----------------|
+|studentai_O1.exe (188.13 KB)|1000 irasu (10 ND)|0.105823|0.123510|
+|studentai_O1.exe (188.13 KB)|10000 irasu (7 ND)|0.685453|0.715875|
+|studentai_O1.exe (188.13 KB)|100000 irasu (10 ND)|9.101261|9.497077|
+|studentai_O1.exe (188.13 KB)|1000000 irasu (19 ND)|133.412286|132.333844|
+|studentai_O1.exe (188.13 KB)|10000000 irasu (17 ND)|1113.429239|1102.799795|
 ---
 **Isvada:** Programa beveik visais atvejais (isskyrus du didziausius failus) yra spartesne su Vector tipo konteineriu, taciau bendrai yra net kelis kartus letesne nei Struct tipo studentu atveju.
 
 ### -O2:
 
-|exe failo dydis|Greitis, s (Vector)|Greitis, s (List)|
-|---|---|---|
-|1000 irasu (10 ND)|0.098539|0.109100|
-|10000 irasu (7 ND)|0.804540|0.680534|
-|100000 irasu (10 ND)|10.393875|9.660976|
-|1000000 irasu (19 ND)|142.919106|133.480459|
-|10000000 irasu (17 ND)|1122.266712|1106.673886|
+|Vykdomasis failas (dydis)|Duomenu failas|Greitis, s (Vector)|Greitis, s (List)|
+|-------------------------|---------------|-------------------|-----------------|
+|studentai_O2.exe (158.34 KB)|1000 irasu (10 ND)|0.098539|0.109100|
+|studentai_O2.exe (158.34 KB)|10000 irasu (7 ND)|0.804540|0.680534|
+|studentai_O2.exe (158.34 KB)|100000 irasu (10 ND)|10.393875|9.660976|
+|studentai_O2.exe (158.34 KB)|1000000 irasu (19 ND)|142.919106|133.480459|
+|studentai_O2.exe (158.34 KB)|10000000 irasu (17 ND)|1122.266712|1106.673886|
 ---
 **Isvada:** Palyginus su -O1, cia beveik visais atvejais (isskyrus maziausia faila) programa yra spartesne su List tipo konteineriu, taciau bendrai yra net kelis kartus letesne nei Struct tipo studentu atveju. Be to, palyginus su -O1, cia didesnis programos trukmes skirtumas Vector atveju nei List.
 
 ### -O3:
 
-|exe failo dydis|Greitis, s (Vector)|Greitis, s (List)|
-|---------------|-------------------|-----------------|
-|1000 irasu (10 ND)|0.100553|0.099134|
-|10000 irasu (7 ND)|0.660687|0.713337|
-|100000 irasu (10 ND)|8.275639|7.928190|
-|1000000 irasu (19 ND)|152.055659|151.822027|
-|10000000 irasu (17 ND)|1227.615319|1197.330483|
+|Vykdomasis failas (dydis)|Duomenu failas|Greitis, s (Vector)|Greitis, s (List)|
+|-------------------------|---------------|-------------------|-----------------|
+|studentai_O3.exe (153.03 KB)|1000 irasu (10 ND)|0.100553|0.099134|
+|studentai_O3.exe (153.03 KB)|10000 irasu (7 ND)|0.660687|0.713337|
+|studentai_O3.exe (153.03 KB)|100000 irasu (10 ND)|8.275639|7.928190|
+|studentai_O3.exe (153.03 KB)|1000000 irasu (19 ND)|152.055659|151.822027|
+|studentai_O3.exe (153.03 KB)|10000000 irasu (17 ND)|1227.615319|1197.330483|
 ---
 **Isvada:** Siuo atveju ivertinti kurio nors konteinerio pranasuma yra sunku, taciau programos trukmes skirtumas palyginus su -O2 cia yra zenkliai didesnis List atveju nei Vector atveju. Kaip ir pries tai aptartais optimizavimo lygiu atvejais, Class tipo studentu atveju programa trunka zymiai ilgiau nei su Struct tipo studentais.
 
@@ -263,11 +265,19 @@ Zemiau pateikiamos bendros programos trukmes ***vidurkiai***, naudojant tuos pac
 
 ### Rule of Three
 
-**Destruktorius** *~studentas()* – sunaikina objekta;
+**Destruktorius** *~studentas()* – sunaikina objekta; `std::string` ir `std::vector` automatiskai atlaisvina savo resursus.
 
 **Kopijavimo konstruktorius** – sukuria nauja objekta, nukopijuodamas studento varda, pavarde, namu darbu ir egzamino pazymi;
 
 **Kopijavimo priskyrimo operatorius** – nukopijuoja duomenis i jau egzistuojanti objekta.
+
+Papildomai igyvendinti **perkelimo konstruktorius** ir **perkelimo priskyrimo operatorius**. Jie perkelia varda, pavarde ir namu darbu pazymiu vektoriu i nauja arba jau egzistuojanti objekta; egzamino pazymys priskiriamas naujam objektui, o saltinio objekto pazymys nustatomas i 0.
+
+Metodas `identiskas` palygina dvieju objektu varda, pavarde, egzamino pazymi ir namu darbu pazymius.
+
+### Konstruktoriu ir kopijavimo bei perkelimo operaciju demonstravimas
+
+Pirmame meniu pasirinkus "t", pasirinkus **3**, vykdoma studento operaciju demonstracija. Ji patikrina numatytaji ir srauto konstruktorius, kopijavimo ir perkelimo konstruktorius, kopijavimo ir perkelimo priskyrimo operatorius. Po kopijavimo ar perkelimo objektu duomenys palyginami su originalu naudojant `identiskas`. Demonstracijai naudojamas `std::istringstream`, todel failu skaitymo ar generavimo funkcijos nevykdomos.
 
 ### Duomenu ivedimo ir isvedimo metodai
 
