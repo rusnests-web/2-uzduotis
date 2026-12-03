@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 #include <list>
+#include <utility>
 
 using std::string;
 using std::vector;
@@ -360,6 +361,44 @@ void strategiju_analize()
                           << laikas.count() << "\n" << std::flush;
             }
         }
+}
+
+void demonstruotiStudentoOperacijas()
+{
+    const auto patikrinti = [](bool salyga, const char* testas) {
+        if (!salyga) {
+            throw std::runtime_error(std::string("Testas nepavyko: ") + testas);
+        }
+        std::cout << testas << ": OK\n";
+    };
+
+    studentas tuscias1;
+    studentas tuscias2;
+    patikrinti(tuscias1.identiskas(tuscias2), "Numatytasis konstruktorius");
+
+    std::istringstream input("Arvydas Sabonis 8 9 10\n");
+    studentas original(input);
+    patikrinti(static_cast<bool>(input), "Srauto konstruktorius");
+
+    studentas kopija(original);
+    patikrinti(kopija.identiskas(original),
+               "Kopijavimo konstruktorius: studentas 2 sutampa su studentu 1");
+
+    studentas priskirta;
+    priskirta = original;
+    patikrinti(priskirta.identiskas(original),
+               "Kopijavimo priskyrimas: studentas sutampa su originalu");
+
+    studentas perkelimoSaltinis(original);
+    studentas perkelta(std::move(perkelimoSaltinis));
+    patikrinti(perkelta.identiskas(original),
+               "Perkelimo konstruktorius: perkeltas studentas sutampa su originalu");
+
+    studentas priskyrimoSaltinis(original);
+    studentas perkeltaPriskiriant;
+    perkeltaPriskiriant = std::move(priskyrimoSaltinis);
+    patikrinti(perkeltaPriskiriant.identiskas(original),
+               "Perkelimo priskyrimas: perkeltas studentas sutampa su originalu");
 }
 
 void studentu_rusiavimas(const std::vector<studentas> &grupe, std::vector<studentas> &vargsiukai, std::vector<studentas> &kietiakai)

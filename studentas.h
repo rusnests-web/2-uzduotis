@@ -10,12 +10,15 @@ double vidurkis(std::vector<double> pazymiai);
 
 class studentas {
 public:
-    studentas() : egzaminas_(0) {}
+    studentas();
     explicit studentas(std::istream& is);
-    studentas(const studentas&) = default;
-    studentas& operator=(const studentas&) = default;
-    studentas(studentas&&) = default;
-    studentas& operator=(studentas&&) = default;
+
+    studentas(const studentas& other);
+    studentas& operator=(const studentas& other);
+
+    studentas(studentas&& other);
+    studentas& operator=(studentas&& other);
+
     ~studentas();
 
     std::string vardas() const { return vardas_; }
@@ -26,6 +29,7 @@ public:
     ) const;
 
     std::istream& readStudent(std::istream& is);
+    bool identiskas(const studentas& other) const;
 
 private:
     std::string vardas_;
