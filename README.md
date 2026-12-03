@@ -24,7 +24,7 @@ Programos vykdymo pavyzdys:
 
 ![Programos pavyzdys](nuotraukos/prog_pvz.png)
 
-Programos pradzioje pasirinkus generuoti atsitiktinius failus arba dirbti su jau sukurtais, toliau galima rinktis is dvieju spartos testu: studentu dalijimo strategiju ir bendros programos spartos analizes (jei failu dar nera, jie bus sugeneruoti ir bus nurodyti ju kurimo laikai):
+Pirmame meniu pasirinkus "t", galima rinktis studentu dalijimo strategiju analize, bendra programos spartos analize arba studento operaciju demonstravima. Demonstravimas vyksta su atmintyje sukurtais objektais ir failu neskaito. Jei pasirenkama spartos analize, trukstami duomenu failai sugeneruojami ir parodomas ju kurimo laikas:
 
 ![Programos pavyzdys2](nuotraukos/prog_pvz2.png)
 
@@ -291,7 +291,9 @@ Zemiau pateikiamos bendros programos trukmes ***vidurkiai***, naudojant tuos pac
 
 `virtual void spausdinti(std::ostream& out, int pasirinkimas) const = 0`
 
-**Pastaba:** `= 0` reiskia, kad bazine klase sio metodo neigyvendina, todel negalima sukurti tiesioginio *zmogus* objekto – klase apibrezia bendra sasaja, bet ne konkretaus zmogaus atvaizdavima. Klase *studentas* paveldi *zmogus* ir pateikia savo spausdinti metodo implementacija, todel galima kurti *studentas* objektus.
+**Pastaba:** `= 0` reiskia, kad bazine klase sio metodo neigyvendina, todel negalima sukurti tiesioginio *zmogus* objekto – klase apibrezia bendra sasaja, bet ne konkretaus zmogaus atvaizdavima. Klase *studentas* paveldi *zmogus* ir pateikia savo spausdinti metodo implementacija, todel galima kurti *studentas* objektus. Bandant sukurti klases *zmogus* objekta, programa meta klaida:
+
+![Objekto kurimo klaida](nuotraukos/error_pvz.png)
 
 **Klasė *studentas* ir polimorfizmas:**
 
@@ -299,4 +301,6 @@ Zemiau pateikiamos bendros programos trukmes ***vidurkiai***, naudojant tuos pac
 
 **Rule of Three:**
 
-Kaip ir ankstesneje versijoje, *studentas* klaseje aprasyti kopijavimo konstruktorius, kopijavimo priskyrimo operatorius ir destruktorius.
+Klaseje *studentas* rankiniu budu igyvendinti kopijavimo konstruktorius, kopijavimo priskyrimo operatorius ir destruktorius. Kopijavimo operacijos nukopijuoja ir bazines klases *zmogus* varda bei pavarde, ir *studentas* namu darbu bei egzamino pazymius. Destruktoriaus turinys tuscias, nes `std::string` ir `std::vector` automatiskai atlaisvina savo resursus.
+
+Metodas `identiskas` palygina dvieju objektu varda, pavarde ir pazymius. Operaciju demonstravimas pasiekiamas pirmame meniu pasirinkus "t", tada pasirinkus **3**. Jis patikrina numatytaji ir srauto konstruktorius, kopijavimo konstruktoriu ir kopijavimo priskyrimo operatoriu. Failu skaitymo ar generavimo funkcijos demonstravimo metu nevykdomos.

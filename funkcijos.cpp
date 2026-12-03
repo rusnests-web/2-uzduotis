@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -25,6 +26,40 @@ void printas(std::ostream& out, const zmogus* s, int pasirinkimas, bool rodytiAd
         out << std::setw(20) << s;
 
     out << '\n';
+}
+
+void demonstruotiStudentoOperacijas()
+{
+    const auto patikrinti = [](bool salyga, const char* testas) {
+        if (!salyga) {
+            throw std::runtime_error(std::string("Testas nepavyko: ") + testas);
+        }
+        std::cout << testas << ": OK\n";
+    };
+
+    studentas tuscias1;
+    studentas tuscias2;
+    patikrinti(tuscias1.identiskas(tuscias2)
+                   && tuscias1.vardas().empty()
+                   && tuscias1.pavarde().empty(),
+               "Numatytasis konstruktorius");
+
+    std::istringstream input("Arvydas Sabonis 8 9 10\n");
+    studentas original(input);
+    patikrinti(static_cast<bool>(input)
+                   && original.vardas() == "Arvydas"
+                   && original.pavarde() == "Sabonis"
+                   && std::abs(original.galutinis(vidurkis) - 9.4) < 1e-9,
+               "Srauto konstruktorius");
+
+    studentas kopija(original);
+    patikrinti(kopija.identiskas(original),
+               "Kopijavimo konstruktorius: studentas 2 sutampa su studentu 1");
+
+    studentas priskirta;
+    priskirta = original;
+    patikrinti(priskirta.identiskas(original),
+               "Kopijavimo priskyrimas: studentas sutampa su originalu");
 }
 
 void failo_skaitymas(std::vector<studentas> &grupe, string &failo_pavadinimas)

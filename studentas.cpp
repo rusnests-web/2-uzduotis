@@ -10,9 +10,24 @@ studentas::studentas(std::istream& is) : egzaminas_(0)
     skaityti_studenta(is);
 }
 
-studentas::studentas(const studentas& other) = default;
-studentas& studentas::operator=(const studentas& other) = default;
-studentas::~studentas() = default;
+studentas::studentas(const studentas& other)
+    : zmogus(other), egzaminas_(other.egzaminas_), nd_(other.nd_)
+{
+}
+
+studentas& studentas::operator=(const studentas& other)
+{
+    if (this != &other) {
+        zmogus::operator=(other);
+        egzaminas_ = other.egzaminas_;
+        nd_ = other.nd_;
+    }
+    return *this;
+}
+
+studentas::~studentas()
+{
+}
 
 void studentas::spausdinti(std::ostream& out, int pasirinkimas) const
 {
@@ -80,4 +95,12 @@ std::ostream& operator<<(std::ostream& out, const studentas& s)
         out << ' ' << pazymys;
 
     return out << ' ' << s.egzaminas_;
+}
+
+bool studentas::identiskas(const studentas& other) const
+{
+    return vardas() == other.vardas()
+        && pavarde() == other.pavarde()
+        && egzaminas_ == other.egzaminas_
+        && nd_ == other.nd_;
 }

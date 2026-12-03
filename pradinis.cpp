@@ -36,6 +36,7 @@ studentas sukurti_studenta(
 
 int main()
 {
+    //zmogus z;
     int k;
     std::vector<studentas> grupe;
     std::list<studentas> grupe_list;
@@ -55,18 +56,21 @@ int main()
         int analize;
         std::cout << "Pasirinkite analize: \n";
         std::cout << "1. Tik studentu dalijimo strategiju laikai (iveskite 1); \n";
-        std::cout << "2. Visa programos spartos analize (iveskite 2): ";
-    while (!(std::cin >> analize) || (analize != 1 && analize != 2))
+        std::cout << "2. Visa programos spartos analize (iveskite 2); \n";
+        std::cout << "3. Studento operaciju demonstracija (iveskite 3): ";
+    while (!(std::cin >> analize) || (analize != 1 && analize != 2 && analize != 3))
     {
-        std::cout << "Klaida: neteisinga ivestis, iveskite 1 arba 2: ";
+        std::cout << "Klaida: neteisinga ivestis, iveskite 1, 2 arba 3: ";
         std::cin.clear();
         std::cin.ignore(10000, '\n');
     }
 
     if (analize == 1)
         strategiju_analize();
-    else
+    else if (analize == 2)
         spartos_analize();
+    else
+        demonstruotiStudentoOperacijas();
     return 0;
     }
 

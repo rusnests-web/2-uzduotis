@@ -21,6 +21,7 @@ public:
     double galutinis(double (*skaiciuoti)(std::vector<double>) = mediana) const;
 
     std::istream& skaityti_studenta(std::istream& is);
+    bool identiskas(const studentas& other) const;
     void spausdinti(std::ostream& out, int pasirinkimas) const override;
 
     friend std::ostream& operator<<(std::ostream& out, const studentas& s);
