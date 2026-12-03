@@ -277,7 +277,9 @@ Metodas `identiskas` palygina dvieju objektu varda, pavarde, egzamino pazymi ir 
 
 ### Konstruktoriu ir kopijavimo bei perkelimo operaciju demonstravimas
 
-Pirmame meniu pasirinkus "t", pasirinkus **3**, vykdoma studento operaciju demonstracija. Ji patikrina numatytaji ir srauto konstruktorius, kopijavimo ir perkelimo konstruktorius, kopijavimo ir perkelimo priskyrimo operatorius. Po kopijavimo ar perkelimo objektu duomenys palyginami su originalu naudojant `identiskas`. Demonstracijai naudojamas `std::istringstream`, todel failu skaitymo ar generavimo funkcijos nevykdomos.
+Pirmame meniu pasirinkus "t", pasirinkus **3**, vykdoma studento operaciju demonstracija. Ji patikrina numatytaji ir srauto konstruktorius, kopijavimo ir perkelimo konstruktorius, kopijavimo ir perkelimo priskyrimo operatorius. Po kopijavimo ar perkelimo objektu duomenys palyginami su originalu naudojant `identiskas`. Demonstracijai naudojamas `std::istringstream`, todel failu skaitymo ar generavimo funkcijos nevykdomos:
+
+![Konstruktoriu demonstracijos pavyzdys](nuotraukos/demo_pvz.png)
 
 ### Duomenu ivedimo ir isvedimo metodai
 
