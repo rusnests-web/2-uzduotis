@@ -12,7 +12,7 @@
 
 * **v1.1:** Sudaro ankstesnio release failai (papildyti *README.md*, *pradinis.cpp*, *funkcijos.cpp*, *funkcijos.h* failai) ir prideti nauji failai *mediana.cpp* (medianos ir vidurkio skaiciavimo funkciju implementacija), antrastinis failas *mediana.h* ir *studentas.cpp* su Class tipo studento implementacija.
 
-* **v1.2:** Sudaro ankstesnio release failai (papildyti *README.md*, *pradinis.cpp*, *funkcijos.cpp*, *studentas.h*, *studentas.cpp*).
+* **v1.2:** Sudaro ankstesnio release failai (papildyti *README.md*, *pradinis.cpp*, *funkcijos.cpp*, *studentas.h*, *studentas.cpp*, *CMakeLists.txt*) ir naujas unit testu failas *studentas_testai.cpp*.
 
 ## Naudojimosi instrukcija
 
