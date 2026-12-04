@@ -47,7 +47,7 @@ Rezultate pateikiami studentu duomenys. Objekto adresas rodomas rankinio duomenu
 
 ### Kompiliavimas ir paleidimas su CMake
 
-Reikalingi irankiai: CMake 3.13 arba naujesne versija ir C++11 palaikantis kompiliatorius (pvz. GCC, Clang arba MSVC).
+Reikalingi irankiai: CMake 3.14 arba naujesne versija ir C++11 palaikantis kompiliatorius (pvz. GCC, Clang arba MSVC).
 Noredami sukonfiguruoti ir sukompiliuoti programa, projekto root direktorijos terminale ivykdykite sias komandas:
 
 ```
@@ -291,6 +291,8 @@ Papildomai igyvendinti **perkelimo konstruktorius** ir **perkelimo priskyrimo op
 
 Testai naudoja Catch2. Is projekto root direktorijos juos sukompiliuokite ir paleiskite naudodami sias komandas:
 
-```cmake -S . -B build -DBUILD_TESTING=ON
+```powershell
+cmake -S . -B build -DBUILD_TESTING=ON
 cmake --build build --config Release --target studentas_testai
 ctest --test-dir build -C Release --output-on-failure
+```
