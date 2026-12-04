@@ -12,9 +12,9 @@
 
 * **v1.1:** Sudaro ankstesnio release failai (papildyti *README.md*, *pradinis.cpp*, *funkcijos.cpp*, *funkcijos.h* failai) ir prideti nauji failai *mediana.cpp* (medianos ir vidurkio skaiciavimo funkciju implementacija), antrastinis failas *mediana.h* ir *studentas.cpp* su Class tipo studento implementacija.
 
-* **v1.2:** Sudaro ankstesnio release failai (papildyti *README.md*, *pradinis.cpp*, *funkcijos.cpp*, *studentas.h*, *studentas.cpp*).
+* **v1.2:** Sudaro ankstesnio release failai (papildyti *README.md*, *pradinis.cpp*, *funkcijos.cpp*, *studentas.h*, *studentas.cpp*, *CMakeLists.txt*) ir unit testu failas *studentas_testai.cpp*.
 
-* **v1.5:** Sudaro ankstesnio release failai (papildyti *README.md*, *pradinis.cpp*, *funkcijos.cpp*, *studentas.h*, *studentas.cpp*, *mediana.h*, *mediana.cpp*) ir pridetas naujas antrastinis failas *zmogus.h* su abstrakcios bazines klases *zmogus* implementacija.
+* **v1.5:** Sudaro ankstesnio release failai (papildyti README.md, pradinis.cpp, funkcijos.cpp, studentas.h, studentas.cpp, mediana.h, mediana.cpp) ir pridetas naujas antrastinis failas *zmogus.h* su abstrakcios bazines klases *zmogus* implementacija.
 
 ## Naudojimosi instrukcija
 
@@ -24,7 +24,7 @@ Programos vykdymo pavyzdys:
 
 ![Programos pavyzdys](nuotraukos/prog_pvz.png)
 
-Pirmame meniu pasirinkus "t", galima rinktis studentu dalijimo strategiju analize, bendra programos spartos analize arba studento operaciju demonstravima. Demonstravimas vyksta su atmintyje sukurtais objektais ir failu neskaito. Jei pasirenkama spartos analize, trukstami duomenu failai sugeneruojami ir parodomas ju kurimo laikas:
+Pirmame meniu pasirinkus "t", galima rinktis studentu dalijimo strategiju analize arba bendra programos spartos analize. Jei pasirenkama spartos analize, trukstami duomenu failai sugeneruojami ir parodomas ju kurimo laikas:
 
 ![Programos pavyzdys2](nuotraukos/prog_pvz2.png)
 
@@ -49,7 +49,7 @@ Rezultatas: pateikiami studentu duomenys ir kiekvieno is ju, kaip objekto, adres
 
 ### Kompiliavimas ir paleidimas su CMake
 
-Reikalingi irankiai: CMake 3.13 arba naujesne versija ir C++11 palaikantis kompiliatorius (pvz. GCC, Clang arba MSVC).
+Reikalingi irankiai: CMake 3.14 arba naujesne versija ir C++11 palaikantis kompiliatorius (pvz. GCC, Clang arba MSVC).
 Noredami sukonfiguruoti ir sukompiliuoti programa, projekto root direktorijos terminale ivykdykite sias komandas:
 
 ```
@@ -223,41 +223,41 @@ g++ -std=c++11 -O3 '-Wl,--large-address-aware' .\pradinis.cpp .\funkcijos.cpp .\
 
 ## Programos spartos analize naudojant kompiliatoriaus optimizavimo flagus
 
-Zemiau pateikiamos bendros programos trukmes ***vidurkiai***, naudojant tuos pacius sugeneruotus failus, Class tipo studentus ir atlikus tris testus (rusiuota pagal galutinio balo, apskaiciuoto pagal vidurki, didejimo tvarka):
+Zemiau pateikiami ankstesneje v1.2 versijoje gauti bendros programos trukmes ***vidurkiai***, naudojant tuos pacius sugeneruotus failus, Class tipo studentus ir atlikus tris testus (rusiuota pagal galutinio balo, apskaiciuoto pagal vidurki, didejimo tvarka). Vykdomuju failu dydziai ir laikai yra to bandymo rezultatai, o ne nauji v1.5 matavimai.
 
 ### -O1:
 
-|exe failo dydis|Greitis, s (Vector)|Greitis, s (List)|
-|---|---|---|
-|1000 irasu (10 ND)|0.105823|0.123510|
-|10000 irasu (7 ND)|0.685453|0.715875|
-|100000 irasu (10 ND)|9.101261|9.497077|
-|1000000 irasu (19 ND)|133.412286|132.333844|
-|10000000 irasu (17 ND)|1113.429239|1102.799795|
+|Vykdomasis failas (dydis)|Duomenu failas|Greitis, s (Vector)|Greitis, s (List)|
+|-------------------------|---------------|-------------------|-----------------|
+|studentai_O1.exe (188.13 KB)|1000 irasu (10 ND)|0.105823|0.123510|
+|studentai_O1.exe (188.13 KB)|10000 irasu (7 ND)|0.685453|0.715875|
+|studentai_O1.exe (188.13 KB)|100000 irasu (10 ND)|9.101261|9.497077|
+|studentai_O1.exe (188.13 KB)|1000000 irasu (19 ND)|133.412286|132.333844|
+|studentai_O1.exe (188.13 KB)|10000000 irasu (17 ND)|1113.429239|1102.799795|
 ---
 **Isvada:** Programa beveik visais atvejais (isskyrus du didziausius failus) yra spartesne su Vector tipo konteineriu, taciau bendrai yra net kelis kartus letesne nei Struct tipo studentu atveju.
 
 ### -O2:
 
-|exe failo dydis|Greitis, s (Vector)|Greitis, s (List)|
-|---|---|---|
-|1000 irasu (10 ND)|0.098539|0.109100|
-|10000 irasu (7 ND)|0.804540|0.680534|
-|100000 irasu (10 ND)|10.393875|9.660976|
-|1000000 irasu (19 ND)|142.919106|133.480459|
-|10000000 irasu (17 ND)|1122.266712|1106.673886|
+|Vykdomasis failas (dydis)|Duomenu failas|Greitis, s (Vector)|Greitis, s (List)|
+|-------------------------|---------------|-------------------|-----------------|
+|studentai_O2.exe (158.34 KB)|1000 irasu (10 ND)|0.098539|0.109100|
+|studentai_O2.exe (158.34 KB)|10000 irasu (7 ND)|0.804540|0.680534|
+|studentai_O2.exe (158.34 KB)|100000 irasu (10 ND)|10.393875|9.660976|
+|studentai_O2.exe (158.34 KB)|1000000 irasu (19 ND)|142.919106|133.480459|
+|studentai_O2.exe (158.34 KB)|10000000 irasu (17 ND)|1122.266712|1106.673886|
 ---
 **Isvada:** Palyginus su -O1, cia beveik visais atvejais (isskyrus maziausia faila) programa yra spartesne su List tipo konteineriu, taciau bendrai yra net kelis kartus letesne nei Struct tipo studentu atveju. Be to, palyginus su -O1, cia didesnis programos trukmes skirtumas Vector atveju nei List.
 
 ### -O3:
 
-|exe failo dydis|Greitis, s (Vector)|Greitis, s (List)|
-|---------------|-------------------|-----------------|
-|1000 irasu (10 ND)|0.100553|0.099134|
-|10000 irasu (7 ND)|0.660687|0.713337|
-|100000 irasu (10 ND)|8.275639|7.928190|
-|1000000 irasu (19 ND)|152.055659|151.822027|
-|10000000 irasu (17 ND)|1227.615319|1197.330483|
+|Vykdomasis failas (dydis)|Duomenu failas|Greitis, s (Vector)|Greitis, s (List)|
+|-------------------------|---------------|-------------------|-----------------|
+|studentai_O3.exe (153.03 KB)|1000 irasu (10 ND)|0.100553|0.099134|
+|studentai_O3.exe (153.03 KB)|10000 irasu (7 ND)|0.660687|0.713337|
+|studentai_O3.exe (153.03 KB)|100000 irasu (10 ND)|8.275639|7.928190|
+|studentai_O3.exe (153.03 KB)|1000000 irasu (19 ND)|152.055659|151.822027|
+|studentai_O3.exe (153.03 KB)|10000000 irasu (17 ND)|1227.615319|1197.330483|
 ---
 **Isvada:** Siuo atveju ivertinti kurio nors konteinerio pranasuma yra sunku, taciau programos trukmes skirtumas palyginus su -O2 cia yra zenkliai didesnis List atveju nei Vector atveju. Kaip ir pries tai aptartais optimizavimo lygiu atvejais, Class tipo studentu atveju programa trunka zymiai ilgiau nei su Struct tipo studentais.
 
@@ -291,7 +291,7 @@ Zemiau pateikiamos bendros programos trukmes ***vidurkiai***, naudojant tuos pac
 
 `virtual void spausdinti(std::ostream& out, int pasirinkimas) const = 0`
 
-**Pastaba:** `= 0` reiskia, kad bazine klase sio metodo neigyvendina, todel negalima sukurti tiesioginio *zmogus* objekto – klase apibrezia bendra sasaja, bet ne konkretaus zmogaus atvaizdavima. Klase *studentas* paveldi *zmogus* ir pateikia savo spausdinti metodo implementacija, todel galima kurti *studentas* objektus. Bandant sukurti klases *zmogus* objekta, programa meta klaida:
+**Pastaba:** `= 0` reiskia, kad bazine klase sio metodo neigyvendina, todel negalima sukurti tiesioginio *zmogus* objekto – klase apibrezia bendra sasaja, bet ne konkretaus zmogaus atvaizdavima. Klase *studentas* paveldi *zmogus* ir pateikia savo spausdinti metodo implementacija, todel galima kurti *studentas* objektus. Bandant sukurti klases *zmogus* objekta, kompiliatorius pateikia klaida, nes negalima kurti abstrakcios klases objekto:
 
 ![Objekto kurimo klaida](nuotraukos/error_pvz.png)
 
@@ -303,4 +303,14 @@ Zemiau pateikiamos bendros programos trukmes ***vidurkiai***, naudojant tuos pac
 
 Klaseje *studentas* rankiniu budu igyvendinti kopijavimo konstruktorius, kopijavimo priskyrimo operatorius ir destruktorius. Kopijavimo operacijos nukopijuoja ir bazines klases *zmogus* varda bei pavarde, ir *studentas* namu darbu bei egzamino pazymius. Destruktoriaus turinys tuscias, nes `std::string` ir `std::vector` automatiskai atlaisvina savo resursus.
 
-Metodas `identiskas` palygina dvieju objektu varda, pavarde ir pazymius. Operaciju demonstravimas pasiekiamas pirmame meniu pasirinkus "t", tada pasirinkus **3**. Jis patikrina numatytaji ir srauto konstruktorius, kopijavimo konstruktoriu ir kopijavimo priskyrimo operatoriu. Failu skaitymo ar generavimo funkcijos demonstravimo metu nevykdomos.
+Metodas `identiskas` palygina dvieju objektu varda, pavarde ir pazymius. Konstruktoriai, kopijavimo operacijos, galutinio balo skaiciavimas, ivedimas/isvedimas ir polimorfinis spausdinimas tikrinami automatizuotais Catch2 vienetiniais testais.
+
+### Metodu ir konstruktoriu testavimas
+
+Testai naudoja Catch2. Is projekto root direktorijos juos sukompiliuokite ir paleiskite taip:
+
+```powershell
+cmake -S . -B build -DBUILD_TESTING=ON
+cmake --build build --config Release --target studentas_testai
+ctest --test-dir build -C Release --output-on-failure
+```
