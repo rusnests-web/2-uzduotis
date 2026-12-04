@@ -22,7 +22,7 @@ Programos vykdymo pavyzdys:
 
 ![Programos pavyzdys](nuotraukos/prog_pvz.png)
 
-Pirmame meniu pasirinkus "t", pateikiami trys pasirinkimai: studentu dalijimo strategiju analize, bendra programos spartos analize ir studento operaciju demonstravimas. Strategiju analizei jau turi egzistuoti failai `studentai_100000.txt` ir `studentai_1000000.txt`. Bendroji spartos analize siu dydziu trukstamus failus sugeneruoja ir parodo ju kurimo laika. Operaciju demonstravimas dirba su atmintyje sukurtais objektais ir failu neskaito. Pasirinkus "n", galima skaityti duomenis is pasirinkto failo arba juos ivesti rankiniu budu:
+Pirmame meniu pasirinkus "t", galima rinktis studentu dalijimo strategiju analize arba bendra programos spartos analize. Strategiju analizei jau turi egzistuoti failai `studentai_100000.txt` ir `studentai_1000000.txt`. Bendroji spartos analize siu dydziu trukstamus failus sugeneruoja ir parodo ju kurimo laika. Pasirinkus "n", galima skaityti duomenis is pasirinkto failo arba juos ivesti rankiniu budu:
 
 ![Meniu pavyzdys](nuotraukos/prog_pvz2.png)
 
@@ -273,14 +273,6 @@ Zemiau pateikiamos bendros programos trukmes ***vidurkiai***, naudojant tuos pac
 
 Papildomai igyvendinti **perkelimo konstruktorius** ir **perkelimo priskyrimo operatorius**. Jie perkelia varda, pavarde ir namu darbu pazymiu vektoriu i nauja arba jau egzistuojanti objekta; egzamino pazymys priskiriamas naujam objektui, o saltinio objekto pazymys nustatomas i 0.
 
-Metodas `identiskas` palygina dvieju objektu varda, pavarde, egzamino pazymi ir namu darbu pazymius.
-
-### Konstruktoriu ir kopijavimo bei perkelimo operaciju demonstravimas
-
-Pirmame meniu pasirinkus "t", pasirinkus **3**, vykdoma studento operaciju demonstracija. Ji patikrina numatytaji ir srauto konstruktorius, kopijavimo ir perkelimo konstruktorius, kopijavimo ir perkelimo priskyrimo operatorius. Po kopijavimo ar perkelimo objektu duomenys palyginami su originalu naudojant `identiskas`. Demonstracijai naudojamas `std::istringstream`, todel failu skaitymo ar generavimo funkcijos nevykdomos:
-
-![Konstruktoriu demonstracijos pavyzdys](nuotraukos/demo_pvz.png)
-
 ### Duomenu ivedimo ir isvedimo metodai
 
 |Scenarijus|Metodai arba funkcijos|Aprasymas|
@@ -294,3 +286,11 @@ Pirmame meniu pasirinkus "t", pasirinkus **3**, vykdoma studento operaciju demon
 |Isvedimas per *operator<<*| `operator<<`|Studentas isvedamas kaip vardo, pavardes, namu darbu ir egzamino pazymiu irasas|
 
 **Pastaba:** skaitant is vartotojo pasirinkto failo ir rezultatu failuose objekto adresas nerodomas. Ivedant duomenis rankiniu budu arba juos generuojant, ekrano isvedime objekto adresas rodomas.
+
+### Metodu ir konstruktoriu testavimas
+
+Testai naudoja Catch2. Is projekto root direktorijos juos sukompiliuokite ir paleiskite naudodami sias komandas:
+
+```cmake -S . -B build -DBUILD_TESTING=ON
+cmake --build build --config Release --target studentas_testai
+ctest --test-dir build -C Release --output-on-failure
