@@ -29,7 +29,7 @@ if(BUILD_TESTING)
     FetchContent_MakeAvailable(Catch2)
 
     add_executable(studentas_testai
-        tests/studentas_testai.cpp
+        studentas_testai.cpp
         studentas.cpp
         mediana.cpp
     )
