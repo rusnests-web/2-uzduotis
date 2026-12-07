@@ -6,6 +6,13 @@
 #include <vector>
 #include <list>
 
+/**
+ * @brief Isveda zmogaus duomenis per bazines klases rodykle.
+ * @param out Isvesties srautas.
+ * @param s Spausdinamo objekto rodykle.
+ * @param pasirinkimas Galutinio balo rodymo budas.
+ * @param rodytiAdresa Ar po duomenu rodyti objekto adresa.
+ */
 void printas(std::ostream& out, const zmogus* s, int pasirinkimas, bool rodytiAdresa);
 void failo_skaitymas(std::vector<studentas>& grupe, std::string& failo_pavadinimas);
 void failo_skaitymas(std::list<studentas>& grupe, std::string& failo_pavadinimas);
