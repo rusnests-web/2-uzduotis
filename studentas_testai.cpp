@@ -34,3 +34,11 @@ TEST_CASE("Stream konstruktorius skaito studento duomenis ir apskaiciuoja galuti
     CHECK(s.galutinis(vidurkis) == Approx(8.3333333333));
     CHECK(s.galutinis(mediana) == Approx(8.6));
 }
+
+TEST_CASE("Kopijavimo konstruktorius issaugo studento duomenis", "[kopijavimas][konstruktorius]")
+{
+    studentas original = sukurtiPavyzdiniStudenta();
+    studentas kopija(original);
+
+    REQUIRE(kopija.identiskas(original));
+}
