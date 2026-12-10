@@ -85,3 +85,11 @@ TEST_CASE("Studentu spausdinimas per bazine abstrakcia klase", "[polimorfizmas]"
     CHECK(output.str().find("Jonaitis") != std::string::npos);
     CHECK(output.str().find("8.33") != std::string::npos);
 }
+
+TEST_CASE("Stream konstruktorius atmeta sugadintus studento duomenis", "[konstruktorius][patikra]")
+{
+    std::istringstream input("Jonas Jonaitis 4 klaida 9\n");
+    studentas s(input);
+
+    CHECK_FALSE(static_cast<bool>(input));
+}
