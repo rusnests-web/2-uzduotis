@@ -42,3 +42,15 @@ TEST_CASE("Kopijavimo konstruktorius issaugo studento duomenis", "[kopijavimas][
 
     REQUIRE(kopija.identiskas(original));
 }
+
+TEST_CASE("Kopijavimo priskyrimo operatorius nukopijuoja duomenis ir apsaugo nuo savaiminio priskyrimo", "[kopijavimas][priskyrimas]")
+{
+    studentas original = sukurtiPavyzdiniStudenta();
+    studentas priskirtas;
+
+    priskirtas = original;
+    REQUIRE(priskirtas.identiskas(original));
+
+    priskirtas = priskirtas;
+    CHECK(priskirtas.identiskas(original));
+}
