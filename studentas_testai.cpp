@@ -54,3 +54,21 @@ TEST_CASE("Kopijavimo priskyrimo operatorius nukopijuoja duomenis ir apsaugo nuo
     priskirtas = priskirtas;
     CHECK(priskirtas.identiskas(original));
 }
+
+TEST_CASE("Getteriai ir stream operatoriai atskleidzia studento duomenis", "[metodai]")
+{
+    studentas original = sukurtiPavyzdiniStudenta();
+
+    CHECK(original.vardas() == "Jonas");
+    CHECK(original.pavarde() == "Jonaitis");
+
+    std::ostringstream output;
+    output << original;
+    CHECK(output.str() == "Jonas Jonaitis 4 8 10 9");
+
+    std::istringstream input(output.str() + "\n");
+    studentas nuskaitytas;
+    input >> nuskaitytas;
+    REQUIRE(static_cast<bool>(input));
+    CHECK(nuskaitytas.identiskas(original));
+}
