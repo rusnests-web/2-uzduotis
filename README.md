@@ -14,7 +14,9 @@
 
 * **v1.2:** Sudaro ankstesnio release failai (papildyti *README.md*, *pradinis.cpp*, *funkcijos.cpp*, *studentas.h*, *studentas.cpp*, *CMakeLists.txt*) ir unit testu failas *studentas_testai.cpp*.
 
-* **v1.5:** Sudaro ankstesnio release failai (papildyti README.md, pradinis.cpp, funkcijos.cpp, studentas.h, studentas.cpp, mediana.h, mediana.cpp) ir pridetas naujas antrastinis failas *zmogus.h* su abstrakcios bazines klases *zmogus* implementacija.
+* **v1.5:** Sudaro ankstesnio release failai (papildyti *README.md*, *pradinis.cpp*, *funkcijos.cpp*, *studentas.h*, *studentas.cpp*, *mediana.h*, *mediana.cpp*) ir pridetas naujas antrastinis failas *zmogus.h* su abstrakcios bazines klases *zmogus* implementacija.
+
+* **v2.0:** Sudaro ankstesnio release failai (papildyti README.md, *studentas.h*, *mediana.h*, *zmogus.h*) ir pridetas naujas aplankas *doxygen* su dokumentacija.
 
 ## Naudojimosi instrukcija
 
