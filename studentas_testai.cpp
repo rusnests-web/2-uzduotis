@@ -14,3 +14,11 @@ studentas sukurtiPavyzdiniStudenta()
 }
 
 } // namespace
+
+TEST_CASE("Default konstruktorius sukuria tuscia studenta", "[konstruktorius]")
+{
+    studentas s;
+
+    REQUIRE(s.vardas().empty());
+    REQUIRE(s.pavarde().empty());
+}
