@@ -22,3 +22,15 @@ TEST_CASE("Default konstruktorius sukuria tuscia studenta", "[konstruktorius]")
     REQUIRE(s.vardas().empty());
     REQUIRE(s.pavarde().empty());
 }
+
+TEST_CASE("Stream konstruktorius skaito studento duomenis ir apskaiciuoja galutini bala", "[konstruktorius]")
+{
+    std::istringstream input("Jonas Jonaitis 4 8 10 9\n");
+    studentas s(input);
+
+    REQUIRE(static_cast<bool>(input));
+    CHECK(s.vardas() == "Jonas");
+    CHECK(s.pavarde() == "Jonaitis");
+    CHECK(s.galutinis(vidurkis) == Approx(8.3333333333));
+    CHECK(s.galutinis(mediana) == Approx(8.6));
+}
