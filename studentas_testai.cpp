@@ -72,3 +72,16 @@ TEST_CASE("Getteriai ir stream operatoriai atskleidzia studento duomenis", "[met
     REQUIRE(static_cast<bool>(input));
     CHECK(nuskaitytas.identiskas(original));
 }
+
+TEST_CASE("Studentu spausdinimas per bazine abstrakcia klase", "[polimorfizmas]")
+{
+    studentas s = sukurtiPavyzdiniStudenta();
+    const zmogus& base = s;
+    std::ostringstream output;
+
+    base.spausdinti(output, 1);
+
+    CHECK(output.str().find("Jonas") != std::string::npos);
+    CHECK(output.str().find("Jonaitis") != std::string::npos);
+    CHECK(output.str().find("8.33") != std::string::npos);
+}
